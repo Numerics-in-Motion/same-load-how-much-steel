@@ -1,0 +1,870 @@
+{
+ "what": "Frozen by src/package_spinoff026.py from the canonical modules, BEFORE the package was copied. reproduce.py checks its own copies against the hashes below and then against these numbers.",
+ "question": "Fix the load. How much steel does each shape need?",
+ "design_family": "geometric scaling: every dimension x lambda",
+ "limit_state": "first yield of the combined axial-plus-bending stress, interpolated between load steps -- NOT collapse and NOT a code capacity",
+ "config": {
+  "length_m": 3.0,
+  "target_area_m2": 0.004,
+  "envelope_width_m": 0.2,
+  "envelope_height_m": 0.2,
+  "n_elements": 12,
+  "imperfection_ratio": 0.001,
+  "tube_diameter_ratio": 0.85,
+  "box_width_ratio": 0.85,
+  "i_section_height_ratio": 0.9,
+  "i_section_flange_width_ratio": 0.5,
+  "i_section_tf_tw_ratio": 2.0,
+  "solver": {
+   "end_condition": "pinned_pinned",
+   "effective_length_factor": 1.0,
+   "n_load_steps": 400,
+   "load_max_factor": 1.5,
+   "newton_max_iter": 40,
+   "newton_tol": 1e-08
+  },
+  "material": {
+   "name": "steel",
+   "youngs_modulus_pa": 200000000000.0,
+   "poisson_ratio": 0.3,
+   "density_kg_m3": 7850.0,
+   "failure_stress_pa": 250000000.0
+  }
+ },
+ "target_n": 930659.958610849,
+ "n_load_steps": 400,
+ "n_load_steps_fine": 10000,
+ "curve_targets_kn": [
+  200,
+  400,
+  600,
+  931,
+  1400,
+  2000
+ ],
+ "parent_loads_n": {
+  "box": 930659.958610849,
+  "hollow_tube": 898989.8382835016,
+  "i_section": 355265.05893997155,
+  "solid_circle": 248241.98456804274
+ },
+ "shapes": [
+  {
+   "kind": "box",
+   "label": "BOX",
+   "growth": [
+    {
+     "lambda": 1.0,
+     "load_n": 930659.958610849,
+     "width_m": 0.17
+    },
+    {
+     "lambda": 0.9999999999899459,
+     "load_n": 930659.958591072,
+     "width_m": 0.16999999999829082
+    },
+    {
+     "lambda": 0.9999999999798919,
+     "load_n": 930659.9585713657,
+     "width_m": 0.16999999999658164
+    },
+    {
+     "lambda": 0.9999999999698378,
+     "load_n": 930659.9585516242,
+     "width_m": 0.16999999999487245
+    },
+    {
+     "lambda": 0.9999999999597837,
+     "load_n": 930659.9585318624,
+     "width_m": 0.16999999999316326
+    },
+    {
+     "lambda": 0.9999999999497297,
+     "load_n": 930659.9585120768,
+     "width_m": 0.16999999999145404
+    },
+    {
+     "lambda": 0.9999999999396755,
+     "load_n": 930659.9584923546,
+     "width_m": 0.16999999998974485
+    },
+    {
+     "lambda": 0.9999999999296214,
+     "load_n": 930659.9584725972,
+     "width_m": 0.16999999998803564
+    },
+    {
+     "lambda": 0.9999999999195673,
+     "load_n": 930659.9584529024,
+     "width_m": 0.16999999998632645
+    },
+    {
+     "lambda": 0.9999999999095133,
+     "load_n": 930659.9584331486,
+     "width_m": 0.16999999998461726
+    },
+    {
+     "lambda": 0.9999999998994592,
+     "load_n": 930659.9584133861,
+     "width_m": 0.16999999998290807
+    },
+    {
+     "lambda": 0.9999999998894051,
+     "load_n": 930659.958393614,
+     "width_m": 0.16999999998119888
+    }
+   ],
+   "envelope_m2": 0.028899999993607622,
+   "parent_section": {
+    "kind": "box",
+    "area": 0.004,
+    "B": 0.17,
+    "b_inner": 0.157797338380595,
+    "t": 0.0061013308097025015,
+    "I_x": 1.7933333333333343e-05,
+    "I_y": 1.7933333333333343e-05,
+    "I_min": 1.7933333333333343e-05,
+    "c_x": 0.085,
+    "c_y": 0.085,
+    "outer_dim": 0.17
+   },
+   "parent_load_n": 930659.958610849,
+   "lambda": 0.9999999998894051,
+   "area_m2": 0.003999999999115241,
+   "steel_ratio": 1.0,
+   "mass_per_m": 31.39999999305464,
+   "mass_total_kg": 94.19999997916392,
+   "outer_m": 0.16999999998119888,
+   "dims_mm": {
+    "width": 169.9999999811989,
+    "wall": 6.101330809027722
+   },
+   "radius_of_gyration_m": 0.0669576980812637,
+   "slenderness": 44.80440764793061,
+   "fibre_over_r": 1.2694582165509718,
+   "achieved_n": 930659.958393614,
+   "section": {
+    "kind": "box",
+    "area": 0.003999999999115241,
+    "B": 0.16999999998119888,
+    "b_inner": 0.15779733836314344,
+    "t": 0.006101330809027722,
+    "I_x": 1.7933333325399992e-05,
+    "I_y": 1.7933333325399992e-05,
+    "I_min": 1.7933333325399992e-05,
+    "c_x": 0.08499999999059944,
+    "c_y": 0.08499999999059944,
+    "outer_dim": 0.16999999998119888
+   },
+   "perry_n": 930659.5776946133,
+   "perry_gap": 4.0906364680632187e-07
+  },
+  {
+   "kind": "hollow_tube",
+   "label": "TUBE",
+   "growth": [
+    {
+     "lambda": 1.0,
+     "load_n": 898989.8382835016,
+     "width_m": 0.17
+    },
+    {
+     "lambda": 1.0014554145433727,
+     "load_n": 901847.9287726283,
+     "width_m": 0.17024742047237337
+    },
+    {
+     "lambda": 1.0029108290867457,
+     "load_n": 904710.7847900777,
+     "width_m": 0.1704948409447468
+    },
+    {
+     "lambda": 1.0043662436301184,
+     "load_n": 907578.4072088664,
+     "width_m": 0.17074226141712015
+    },
+    {
+     "lambda": 1.0058216581734913,
+     "load_n": 910450.7969016773,
+     "width_m": 0.17098968188949354
+    },
+    {
+     "lambda": 1.007277072716864,
+     "load_n": 913325.717633154,
+     "width_m": 0.1712371023618669
+    },
+    {
+     "lambda": 1.008732487260237,
+     "load_n": 916204.03391696,
+     "width_m": 0.17148452283424032
+    },
+    {
+     "lambda": 1.0101879018036097,
+     "load_n": 919087.1018697756,
+     "width_m": 0.17173194330661368
+    },
+    {
+     "lambda": 1.0116433163469827,
+     "load_n": 921974.9223337674,
+     "width_m": 0.17197936377898707
+    },
+    {
+     "lambda": 1.0130987308903554,
+     "load_n": 924867.4961509559,
+     "width_m": 0.17222678425136043
+    },
+    {
+     "lambda": 1.0145541454337283,
+     "load_n": 927761.4530068825,
+     "width_m": 0.17247420472373384
+    },
+    {
+     "lambda": 1.016009559977101,
+     "load_n": 930659.9587081916,
+     "width_m": 0.1727216251961072
+    }
+   ],
+   "envelope_m2": 0.029832759810384534,
+   "parent_section": {
+    "kind": "hollow_tube",
+    "area": 0.004,
+    "D": 0.17,
+    "d": 0.15429530719065745,
+    "t": 0.007852346404671279,
+    "I_x": 1.3176760455264849e-05,
+    "I_y": 1.3176760455264849e-05,
+    "I_min": 1.3176760455264849e-05,
+    "c_x": 0.085,
+    "c_y": 0.085,
+    "outer_dim": 0.17
+   },
+   "parent_load_n": 898989.8382835016,
+   "lambda": 1.016009559977101,
+   "area_m2": 0.00412910170385945,
+   "steel_ratio": 1.0322754261931915,
+   "mass_per_m": 32.41344837529669,
+   "mass_total_kg": 97.24034512589006,
+   "outer_m": 0.1727216251961072,
+   "dims_mm": {
+    "diameter": 172.7216251961072,
+    "wall": 7.9780590153978315
+   },
+   "radius_of_gyration_m": 0.05831390488510324,
+   "slenderness": 51.445705889717814,
+   "fibre_over_r": 1.4809643217721675,
+   "achieved_n": 930659.9587081916,
+   "section": {
+    "kind": "hollow_tube",
+    "area": 0.00412910170385945,
+    "D": 0.1727216251961072,
+    "d": 0.15676550716531154,
+    "t": 0.007978059015397831,
+    "I_x": 1.404105784081983e-05,
+    "I_y": 1.404105784081983e-05,
+    "I_min": 1.404105784081983e-05,
+    "c_x": 0.0863608125980536,
+    "c_y": 0.0863608125980536,
+    "outer_dim": 0.1727216251961072
+   },
+   "perry_n": 930660.3451303232,
+   "perry_gap": -4.152128470733323e-07
+  },
+  {
+   "kind": "i_section",
+   "label": "I-SECTION",
+   "growth": [
+    {
+     "lambda": 1.0,
+     "load_n": 355265.05893997155,
+     "width_m": 0.09000000000000001
+    },
+    {
+     "lambda": 1.0283513905739794,
+     "load_n": 393847.7680440249,
+     "width_m": 0.09255162515165816
+    },
+    {
+     "lambda": 1.0567027811479586,
+     "load_n": 435109.5481495591,
+     "width_m": 0.09510325030331629
+    },
+    {
+     "lambda": 1.085054171721938,
+     "load_n": 479097.77659913193,
+     "width_m": 0.09765487545497444
+    },
+    {
+     "lambda": 1.1134055622959171,
+     "load_n": 525848.5485826853,
+     "width_m": 0.10020650060663255
+    },
+    {
+     "lambda": 1.1417569528698965,
+     "load_n": 575368.1486363937,
+     "width_m": 0.1027581257582907
+    },
+    {
+     "lambda": 1.1701083434438757,
+     "load_n": 627688.3041080419,
+     "width_m": 0.10530975090994883
+    },
+    {
+     "lambda": 1.198459734017855,
+     "load_n": 682805.2489449176,
+     "width_m": 0.10786137606160698
+    },
+    {
+     "lambda": 1.2268111245918343,
+     "load_n": 740685.6607268531,
+     "width_m": 0.1104130012132651
+    },
+    {
+     "lambda": 1.2551625151658137,
+     "load_n": 801320.9015832298,
+     "width_m": 0.11296462636492324
+    },
+    {
+     "lambda": 1.283513905739793,
+     "load_n": 864670.6442315077,
+     "width_m": 0.11551625151658139
+    },
+    {
+     "lambda": 1.3118652963137722,
+     "load_n": 930659.9589780307,
+     "width_m": 0.11806787666823952
+    }
+   ],
+   "envelope_m2": 0.027880047001893237,
+   "parent_section": {
+    "kind": "i_section",
+    "area": 0.004000000000000002,
+    "h": 0.18000000000000002,
+    "b_f": 0.09000000000000001,
+    "t_f": 0.015731395581234375,
+    "t_w": 0.007865697790617188,
+    "h_web": 0.14853720883753127,
+    "I_x": 2.13089758839349e-05,
+    "I_y": 1.9173882970629865e-06,
+    "I_min": 1.9173882970629865e-06,
+    "c_x": 0.09000000000000001,
+    "c_y": 0.045000000000000005,
+    "outer_dim": 0.18000000000000002
+   },
+   "parent_load_n": 355265.05893997155,
+   "lambda": 1.3118652963137722,
+   "area_m2": 0.0068839622226896865,
+   "steel_ratio": 1.7209905560530872,
+   "mass_per_m": 54.03910344811404,
+   "mass_total_kg": 162.11731034434212,
+   "outer_m": 0.23613575333647904,
+   "dims_mm": {
+    "depth": 236.13575333647904,
+    "flange_width": 118.06787666823952,
+    "flange_t": 20.637471925605194,
+    "web_t": 10.318735962802597
+   },
+   "radius_of_gyration_m": 0.028721973952020714,
+   "slenderness": 104.44964559230571,
+   "fibre_over_r": 2.05535797897228,
+   "achieved_n": 930659.9589780307,
+   "section": {
+    "kind": "i_section",
+    "area": 0.0068839622226896865,
+    "h": 0.23613575333647904,
+    "b_f": 0.11806787666823952,
+    "t_f": 0.020637471925605194,
+    "t_w": 0.010318735962802597,
+    "h_web": 0.19486080948526865,
+    "I_x": 6.311310574406916e-05,
+    "I_y": 5.678936942070953e-06,
+    "I_min": 5.678936942070953e-06,
+    "c_x": 0.11806787666823952,
+    "c_y": 0.05903393833411976,
+    "outer_dim": 0.23613575333647904
+   },
+   "perry_n": 930660.2609624865,
+   "perry_gap": -3.2448409849734264e-07
+  },
+  {
+   "kind": "solid_circle",
+   "label": "SOLID ROD",
+   "growth": [
+    {
+     "lambda": 1.0,
+     "load_n": 248241.98456804274,
+     "width_m": 0.07136496464611085
+    },
+    {
+     "lambda": 1.0388830504279627,
+     "load_n": 287113.17569573334,
+     "width_m": 0.07413985216523535
+    },
+    {
+     "lambda": 1.0777661008559252,
+     "load_n": 330102.84103663795,
+     "width_m": 0.07691473968435983
+    },
+    {
+     "lambda": 1.1166491512838879,
+     "load_n": 377413.01977456396,
+     "width_m": 0.07968962720348434
+    },
+    {
+     "lambda": 1.1555322017118503,
+     "load_n": 429233.5529310109,
+     "width_m": 0.08246451472260882
+    },
+    {
+     "lambda": 1.194415252139813,
+     "load_n": 485740.13430102385,
+     "width_m": 0.08523940224173333
+    },
+    {
+     "lambda": 1.2332983025677755,
+     "load_n": 547092.5090562865,
+     "width_m": 0.08801428976085782
+    },
+    {
+     "lambda": 1.2721813529957382,
+     "load_n": 613432.8594515173,
+     "width_m": 0.09078917727998231
+    },
+    {
+     "lambda": 1.3110644034237007,
+     "load_n": 684884.4136166904,
+     "width_m": 0.09356406479910681
+    },
+    {
+     "lambda": 1.3499474538516634,
+     "load_n": 761547.5449182069,
+     "width_m": 0.09633895231823131
+    },
+    {
+     "lambda": 1.388830504279626,
+     "load_n": 843443.4544331201,
+     "width_m": 0.09911383983735582
+    },
+    {
+     "lambda": 1.4277135547075885,
+     "load_n": 930659.9586517779,
+     "width_m": 0.1018887273564803
+    }
+   ],
+   "envelope_m2": 0.010381312762323177,
+   "parent_section": {
+    "kind": "solid_circle",
+    "area": 0.004,
+    "r": 0.035682482323055424,
+    "I_x": 1.2732395447351626e-06,
+    "I_y": 1.2732395447351626e-06,
+    "I_min": 1.2732395447351626e-06,
+    "c_x": 0.035682482323055424,
+    "c_y": 0.035682482323055424,
+    "outer_dim": 0.07136496464611085
+   },
+   "parent_load_n": 248241.98456804274,
+   "lambda": 1.4277135547075885,
+   "area_m2": 0.008153463977183114,
+   "steel_ratio": 2.0383659947466444,
+   "mass_per_m": 64.00469222088743,
+   "mass_total_kg": 192.01407666266232,
+   "outer_m": 0.1018887273564803,
+   "dims_mm": {
+    "diameter": 101.8887273564803
+   },
+   "radius_of_gyration_m": 0.025472181839120075,
+   "slenderness": 117.77554113533424,
+   "fibre_over_r": 2.0,
+   "achieved_n": 930659.9586517779,
+   "section": {
+    "kind": "solid_circle",
+    "area": 0.008153463977183114,
+    "r": 0.05094436367824015,
+    "I_x": 5.290228727717085e-06,
+    "I_y": 5.290228727717085e-06,
+    "I_min": 5.290228727717085e-06,
+    "c_x": 0.05094436367824015,
+    "c_y": 0.05094436367824015,
+    "outer_dim": 0.1018887273564803
+   },
+   "perry_n": 930656.6182178601,
+   "perry_gap": 3.5893302131348255e-06
+  }
+ ],
+ "gates": {
+  "interpolation_gate": {
+   "demands": "the interpolated first-yield load does not move when the ramp is refined 25x -- if it did, no bisection below would mean anything",
+   "coarse_n": 930659.958610849,
+   "fine_n": 930660.5247342517,
+   "drift": 6.083027996047559e-07,
+   "pass": true
+  },
+  "parent_agreement": {
+   "demands": "the box at lambda=1 is the published box, and the interpolated load sits just below the refined value from the local-buckling study, because interpolation can only move down off a rung that has already passed yield",
+   "refined_reference_n": 930993.2,
+   "interpolated_n": 930659.958610849,
+   "below_refined": true,
+   "gap": 0.00035794180790038436,
+   "pass": true
+  },
+  "scaling_gate": {
+   "demands": "area goes as lambda^2, second moment as lambda^4 and every outer dimension as lambda -- otherwise the design family named on screen is not the one being solved",
+   "shapes": [
+    {
+     "kind": "box",
+     "area_err": 0.0,
+     "inertia_err": 6.380515700483414e-16,
+     "outer_err": 1.3061447348531254e-16
+    },
+    {
+     "kind": "hollow_tube",
+     "area_err": 0.0,
+     "inertia_err": 0.0,
+     "outer_err": 1.3061447348531254e-16
+    },
+    {
+     "kind": "i_section",
+     "area_err": 0.0,
+     "inertia_err": 2.126838566827805e-16,
+     "outer_err": 1.3061447348531254e-16
+    },
+    {
+     "kind": "solid_circle",
+     "area_err": 0.0,
+     "inertia_err": 2.126838566827805e-16,
+     "outer_err": 0.0
+    }
+   ],
+   "worst_error": 6.380515700483414e-16,
+   "pass": true
+  },
+  "bisection_gate": {
+   "demands": "every shape lands ON the target, not near it -- an inverse answer is only as good as the equality it claims",
+   "shapes": [
+    {
+     "kind": "box",
+     "lambda": 0.9999999998894051,
+     "achieved_n": 930659.958393614,
+     "error": -2.334203235457326e-10
+    },
+    {
+     "kind": "hollow_tube",
+     "lambda": 1.016009559977101,
+     "achieved_n": 930659.9587081916,
+     "error": 1.0459529230349747e-10
+    },
+    {
+     "kind": "i_section",
+     "lambda": 1.3118652963137722,
+     "achieved_n": 930659.9589780307,
+     "error": 3.9453908108047236e-10
+    },
+    {
+     "kind": "solid_circle",
+     "lambda": 1.4277135547075885,
+     "achieved_n": 930659.9586517779,
+     "error": 4.3978414697287415e-11
+    }
+   ],
+   "worst_error": 3.9453908108047236e-10,
+   "pass": true
+  },
+  "imperfection_gate": {
+   "demands": "the out-of-straightness belongs to the 3 m member and stays 3.00 mm for all four; only e/r falls, and that is physics rather than bookkeeping",
+   "amplitude_mm": 3.0,
+   "e_over_r": {
+    "box": 0.04480440764793061,
+    "hollow_tube": 0.051445705889717815,
+    "i_section": 0.10444964559230573,
+    "solid_circle": 0.11777554113533423
+   },
+   "pass": true
+  },
+  "classification_gate": {
+   "demands": "every plate element of every section, parent and scaled, is non-slender -- so local buckling, the mechanism the wall study measured, is not silently deciding this one",
+   "elements": [
+    {
+     "kind": "box",
+     "at": "parent",
+     "element": "wall",
+     "ratio": 25.862773762350567,
+     "limit": 39.59797974644666,
+     "slender": false,
+     "margin": 1.5310801583119813
+    },
+    {
+     "kind": "box",
+     "at": "scaled",
+     "element": "wall",
+     "ratio": 25.862773762350585,
+     "limit": 39.59797974644666,
+     "slender": false,
+     "margin": 1.5310801583119802
+    },
+    {
+     "kind": "hollow_tube",
+     "at": "parent",
+     "element": "shell",
+     "ratio": 21.64957978660605,
+     "limit": 88.0,
+     "slender": false,
+     "margin": 4.064744021241602
+    },
+    {
+     "kind": "hollow_tube",
+     "at": "scaled",
+     "element": "shell",
+     "ratio": 21.64957978660607,
+     "limit": 88.0,
+     "slender": false,
+     "margin": 4.0647440212416
+    },
+    {
+     "kind": "i_section",
+     "at": "parent",
+     "element": "web",
+     "ratio": 18.884174397688902,
+     "limit": 42.143564158718235,
+     "slender": false,
+     "margin": 2.231686875539334
+    },
+    {
+     "kind": "i_section",
+     "at": "parent",
+     "element": "flange",
+     "ratio": 2.8605217997111128,
+     "limit": 15.839191898578667,
+     "slender": false,
+     "margin": 5.537168743191639
+    },
+    {
+     "kind": "i_section",
+     "at": "scaled",
+     "element": "web",
+     "ratio": 18.884174397688913,
+     "limit": 42.143564158718235,
+     "slender": false,
+     "margin": 2.231686875539333
+    },
+    {
+     "kind": "i_section",
+     "at": "scaled",
+     "element": "flange",
+     "ratio": 2.860521799711114,
+     "limit": 15.839191898578667,
+     "slender": false,
+     "margin": 5.5371687431916365
+    }
+   ],
+   "worst_margin": 1.5310801583119802,
+   "pass": true
+  },
+  "ranking_gate": {
+   "demands": "the steel ordering is box < tube < I < rod at EVERY target on the sweep, not just the one the video uses. Pre-registered: a crossing anywhere makes the crossing the story and this claim is withdrawn",
+   "crossed_anywhere": false,
+   "penalty_at_200kN": {
+    "box": 1.0,
+    "hollow_tube": 1.130575755446265,
+    "i_section": 2.716333547061806,
+    "solid_circle": 3.2964202381916583
+   },
+   "penalty_at_2000kN": {
+    "box": 1.0,
+    "hollow_tube": 1.0173877168293657,
+    "i_section": 1.3533081955434807,
+    "solid_circle": 1.5400251592704055
+   },
+   "pass": true
+  },
+  "inversion_gate": {
+   "demands": "the rod is the smallest section by BOTH measures of size -- largest outer dimension and envelope area -- while needing the most steel. Checked both ways because a draft claimed the I-section was 'the largest section', which is true on depth and false on envelope",
+   "by_steel": [
+    "box",
+    "hollow_tube",
+    "i_section",
+    "solid_circle"
+   ],
+   "by_outer_size": [
+    "solid_circle",
+    "box",
+    "hollow_tube",
+    "i_section"
+   ],
+   "by_envelope": [
+    "solid_circle",
+    "i_section",
+    "box",
+    "hollow_tube"
+   ],
+   "orderings_differ": true,
+   "rod_is_smallest_outer": true,
+   "rod_is_smallest_envelope": true,
+   "rod_needs_most_steel": true,
+   "rod_outer_mm": 101.8887273564803,
+   "i_section_depth_mm": 236.13575333647904,
+   "i_section_flange_mm": 118.06787666823952,
+   "envelope_mm2": {
+    "box": 28899.999993607624,
+    "hollow_tube": 29832.759810384534,
+    "i_section": 27880.047001893236,
+    "solid_circle": 10381.312762323178
+   },
+   "rod_envelope_vs_box": 0.359214974554305,
+   "i_envelope_vs_box": 0.9647075089294121,
+   "radius_of_gyration_mm": {
+    "box": 66.9576980812637,
+    "hollow_tube": 58.31390488510324,
+    "i_section": 28.721973952020715,
+    "solid_circle": 25.472181839120076
+   },
+   "elevation_width_mm": {
+    "box": 169.9999999811989,
+    "hollow_tube": 172.72162519610723,
+    "i_section": 118.06787666823952,
+    "solid_circle": 101.8887273564803
+   },
+   "pass": true
+  }
+ },
+ "steel_versus_target": [
+  {
+   "target_kn": 200,
+   "ratio": {
+    "box": 1.0,
+    "hollow_tube": 1.130575755446265,
+    "i_section": 2.716333547061806,
+    "solid_circle": 3.2964202381916583
+   },
+   "area_m2": {
+    "box": 0.0010840593652414864,
+    "hollow_tube": 0.001225611235806492,
+    "i_section": 0.002944666820811977,
+    "solid_circle": 0.0035735152309832384
+   },
+   "slenderness": {
+    "box": 86.06453026327748,
+    "hollow_tube": 94.42794834429475,
+    "i_section": 159.70118123863165,
+    "solid_circle": 177.9009912679684
+   }
+  },
+  {
+   "target_kn": 400,
+   "ratio": {
+    "box": 1.0,
+    "hollow_tube": 1.0762496191264042,
+    "i_section": 2.301041845231067,
+    "solid_circle": 2.7747453903014163
+   },
+   "area_m2": {
+    "box": 0.0018538671213401757,
+    "hollow_tube": 0.001995223783253327,
+    "i_section": 0.004265825821701805,
+    "solid_circle": 0.005144009249170009
+   },
+   "slenderness": {
+    "box": 65.81296157865762,
+    "hollow_tube": 74.0084168556141,
+    "i_section": 132.68586209813355,
+    "solid_circle": 148.27752090803327
+   }
+  },
+  {
+   "target_kn": 600,
+   "ratio": {
+    "box": 1.0,
+    "hollow_tube": 1.0498239822503843,
+    "i_section": 2.0100030269973175,
+    "solid_circle": 2.4081039102831463
+   },
+   "area_m2": {
+    "box": 0.002656124204675702,
+    "hollow_tube": 0.0027884628899042803,
+    "i_section": 0.0053388176914790034,
+    "solid_circle": 0.00639622308347727
+   },
+   "slenderness": {
+    "box": 54.98276117193961,
+    "hollow_tube": 62.602904940827344,
+    "i_section": 118.60518204166654,
+    "solid_circle": 132.9732812477304
+   }
+  },
+  {
+   "target_kn": 931,
+   "ratio": {
+    "box": 1.0,
+    "hollow_tube": 1.0322647012059174,
+    "i_section": 1.7207701569410407,
+    "solid_circle": 2.0380811779562955
+   },
+   "area_m2": {
+    "box": 0.004001384889974418,
+    "hollow_tube": 0.004130488377859316,
+    "i_section": 0.006885463705102788,
+    "solid_circle": 0.008155147230015584
+   },
+   "slenderness": {
+    "box": 44.796653509539624,
+    "hollow_tube": 51.43706957306276,
+    "i_section": 104.4382565368021,
+    "solid_circle": 117.76338585239725
+   }
+  },
+  {
+   "target_kn": 1400,
+   "ratio": {
+    "box": 1.0,
+    "hollow_tube": 1.0227337263774936,
+    "i_section": 1.5006665782620345,
+    "solid_circle": 1.7465893419821112
+   },
+   "area_m2": {
+    "box": 0.005912953707880468,
+    "hollow_tube": 0.006047377179558209,
+    "i_section": 0.008873372008226792,
+    "solid_circle": 0.010327501925817632
+   },
+   "slenderness": {
+    "box": 36.85093369597065,
+    "hollow_tube": 42.51022388840519,
+    "i_section": 91.9987370106122,
+    "solid_circle": 104.64742452927037
+   }
+  },
+  {
+   "target_kn": 2000,
+   "ratio": {
+    "box": 1.0,
+    "hollow_tube": 1.0173877168293657,
+    "i_section": 1.3533081955434807,
+    "solid_circle": 1.5400251592704055
+   },
+   "area_m2": {
+    "box": 0.0083563291429716,
+    "hollow_tube": 0.008501626627842568,
+    "i_section": 0.011308688713842297,
+    "solid_circle": 0.01286895711932077
+   },
+   "slenderness": {
+    "box": 30.998663280206166,
+    "hollow_tube": 35.853033484732826,
+    "i_section": 81.49295858119623,
+    "solid_circle": 93.74638071853491
+   }
+  }
+ ],
+ "source_sha256": {
+  "fem": "613651d8f2f556a2a283635d46c20ba163b01802ed47e963e411649b36907b1f",
+  "failure": "4dc4699978563971d3f86a5e1456d32ad65cfe0a3629c1532cedbf535101fbae",
+  "geometry": "87604ae6dbec85a4333bef6581e1139f99ac26c461dd5bb53701bc3b04ddb329",
+  "materials": "0401fac363201a0237b2329c6ba5f55cdc5cf190ad20b9030acb34dad5c74730",
+  "section_properties": "0aee661f81f382f72bd329db3e7bf0a1f3ffe31b3ed3d0d8071610f5748fb7e2",
+  "column_fem": "b81ee523443e66bae91a326e2a1f8dc24fa5530904705079fe5d060706100913",
+  "column_geometry": "97fa6ab76a2be3f4d8d37e6d79467d64edb4f7fbeaa6bbc764f1be93f4d912f1",
+  "local_buckling": "0874cb08ad0b23db0b826d8b3e2327a1bace2cb403955f0e202e91f94eba2a8e",
+  "inverse_design": "99dba58da1b3773cec2748c32c15bdf9c512bec9eeb0cddf5b988b7994a7a30a",
+  "utils": "6be98a3583e51f143939bbe988316e818f6392209ea0f4c0efa75522e6c77f4a"
+ },
+ "config_sha256": "ab5d231740f5287da32757c198704fe37880e31fa9888232ef2926afd70c5435"
+}
