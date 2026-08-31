@@ -145,6 +145,64 @@ def capacity(kind, section, cfg, material, n_steps):
     return first_yield_load(r, material.failure_stress), col
 
 
+def press_curve(kind, section, cfg, material, n_steps, samples=40):
+    """(P, mid-span deflection) as this column is loaded to first yield.
+
+    THE DEFLECTION IS THE ONE LARGE HONEST MOTION ON THIS RIG, and it was
+    nearly thrown away. A note in an earlier study said the bow was "3.00 mm
+    for all four, identical, so it shows no contest" -- but 3.00 mm is the
+    INITIAL out-of-straightness, not the deflected shape. Loaded to its own
+    first-yield load, the box reaches 3.93 mm and the solid rod 27.02 mm: a
+    6.9x spread, because the box is at 0.24 of its Euler load and the rod at
+    0.89 of its own. **A slender column bends visibly and a stocky one does
+    not, and that is this video's subject rather than its decoration.**
+
+    Sampled from the solver's own displacement history, not from the
+    amplification formula, so what is drawn is what was solved.
+    """
+    g, s = cfg["geometry"], cfg["solver"]
+    col = build_column(kind, section, g["length_m"], int(g["n_elements"]),
+                       float(g["imperfection_ratio"]))
+    r = run_nonlinear_column(col, material, int(n_steps),
+                             float(s["load_max_factor"]),
+                             int(s["newton_max_iter"]), float(s["newton_tol"]))
+    fy = first_yield_load(r, material.failure_stress)
+    P = list(r.load_history)
+
+    # NOT `midspan_deflection_history`. That field is
+    # `u_x - nodes[mid, 0]` -- the displacement MINUS the initial
+    # out-of-straightness -- so it starts at -3.00 mm and stays negative for a
+    # stocky column, and a gate written against it reported the box as bending
+    # -2.08 mm. The name says deflection; the quantity is not one.
+    #
+    # `column_fem.py` is canonical and ships inside published packages, so it
+    # is not touched. The honest quantity is assembled here instead: the true
+    # lateral POSITION of the midspan node, initial bow plus displacement.
+    # It reproduces the closed form delta0/(1 - P/Pcr) to two decimals.
+    mid = len(col.nodes) // 2
+    x0 = float(col.nodes[mid, 0])
+    D = [x0 + float(u[3 * mid]) for u in r.nodal_disp_history]
+    keep = [i for i in range(len(P)) if P[i] <= fy] or [0]
+    idx = [keep[round(k * (len(keep) - 1) / (samples - 1))]
+           for k in range(samples)]
+    S = list(r.max_combined_stress_history)
+    fyv = material.failure_stress
+    # the utilisation is already in the solver's history; colouring by it costs
+    # nothing and is the only thing on screen that changes fast at the start
+    out = [{"load_n": float(P[i]), "deflection_m": float(D[i]),
+            "utilisation": float(S[i] / fyv)} for i in idx]
+    # end exactly on first yield, interpolated, so the last frame of the ramp
+    # is the number the rest of the video quotes
+    if len(keep) > 1 and P[keep[-1]] < fy:
+        j = keep[-1]
+        f = ((fy - P[j]) / (P[j + 1] - P[j])) if j + 1 < len(P) else 0.0
+        k = min(j + 1, len(D) - 1)
+        out[-1] = {"load_n": float(fy),
+                   "deflection_m": float(D[j] + f * (D[k] - D[j])),
+                   "utilisation": 1.0}
+    return out, float(fy), float(r.analytical_p_cr)
+
+
 def steel_for_load(kind, builder, target, cfg, material, n_steps,
                    lo=0.20, hi=6.0, iters=44):
     """The scale factor at which this shape just carries `target`.
